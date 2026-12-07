@@ -1,364 +1,872 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Garage83 — Super Single Power Bomb | Yamaha Raptor 660, SZR 660 &amp; MuZ Skorpion Intake Manifolds</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f5f7; color: #1f2937; padding: 2rem 1.25rem; line-height: 1.5; }
-    header, .carb-guide, .product-grid, footer { max-width: 1100px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 1.75rem; }
-    .brand-bar { display: inline-flex; align-items: center; gap: 0.5rem; background: #111827; color: #fff; padding: 0.35rem 0.9rem; border-radius: 999px; font-weight: 800; letter-spacing: 0.06em; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.75rem; border-bottom: 3px solid #ec4899; }
-    .brand-dot-y { color: #facc15; }
-    .brand-dot-p { color: #a855f7; }
-    .brand-dot-pk { color: #ec4899; }
-    header h1 { font-size: 2.1rem; color: #111827; margin-bottom: 0.35rem; }
-    .subtitle { font-size: 1.05rem; color: #4b5563; margin-bottom: 1.25rem; }
-    .fitment-notice { background: #fff; border-left: 4px solid #9333ea; border-radius: 6px; padding: 1rem 1.25rem; text-align: left; box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: 0.92rem; }
-    .fitment-notice ul { margin: 0.4rem 0 0.6rem 1.25rem; }
-    .fitment-notice li { margin-bottom: 0.25rem; }
-    .fitment-notice a { color: #7e22ce; font-weight: 600; }
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-alt: #1e222b;
+      --border: #2a303c;
+      --text: #f1f3f5;
+      --text-muted: #9aa3b2;
+      --accent-yellow: #facc15;
+      --accent-pink: #ec4899;
+      --accent-purple: #a855f7;
+      --accent-blue: #38bdf8;
+      --badge-pa12: #10b981;
+      --badge-alu: #60a5fa;
+      --radius: 12px;
+    }
 
-    /* Carburetor Selection Guide */
-    .carb-guide { background: #fff; border: 1px solid #e5e7eb; border-top: 4px solid #a855f7; border-radius: 8px; padding: 1.25rem; margin-bottom: 2rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-    .carb-guide h2 { font-size: 1.2rem; color: #111827; margin-bottom: 0.35rem; }
-    .carb-guide-intro { font-size: 0.9rem; color: #4b5563; margin-bottom: 1rem; }
-    .carb-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .tier-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0.9rem 1rem; }
-    .tier-box.tier-warn { background: #fffbeb; border-color: #fde68a; }
-    .tier-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 4px; margin-bottom: 0.4rem; background: #e0e7ff; color: #1e40af; }
-    .tier-warn .tier-tag { background: #fef3c7; color: #92400e; }
-    .tier-box h3 { font-size: 0.98rem; color: #111827; margin-bottom: 0.35rem; }
-    .tier-box p { font-size: 0.85rem; color: #374151; line-height: 1.45; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    /* Product Grid */
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; align-items: start; }
-    .product-card { background: #fff; border: 1px solid #e5e7eb; border-top: 4px solid #facc15; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    .product-card.featured-pa12 { border-color: #c084fc; border-top: 4px solid #9333ea; }
-    .product-card.custom-cad { border-color: #f472b6; border-top: 4px solid #ec4899; }
-    .product-card img { width: 100%; height: 210px; object-fit: cover; background: #e5e7eb; }
-    .product-info { padding: 1.25rem; display: flex; flex-direction: column; }
-    .badge-row { display: flex; gap: 0.45rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
-    .badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 4px; }
-    .badge-popular { background: #facc15; color: #111827; }
-    .badge-pa12 { background: #f3e8ff; color: #6b21a8; }
-    .badge-alu { background: #e5e7eb; color: #1f2937; }
-    .badge-custom { background: #fce7f3; color: #9d174d; }
-    .badge-origin-it { background: #ecfdf5; color: #065f46; }
-    .badge-origin-cn { background: #fef3c7; color: #92400e; }
-    .badge-origin-se { background: #e0f2fe; color: #075985; }
-    .product-info h2 { font-size: 1.18rem; color: #111827; margin-bottom: 0.5rem; }
-    .description { font-size: 0.92rem; color: #4b5563; margin-bottom: 0.75rem; }
-    .specs { font-size: 0.86rem; color: #374151; margin-bottom: 1rem; padding-left: 1.15rem; }
-    .specs li { margin-bottom: 0.35rem; }
-    .lead-time { font-size: 0.82rem; color: #4b5563; background: #f3f4f6; padding: 0.45rem 0.65rem; border-radius: 5px; margin-bottom: 0.85rem; }
-    .price-box { border-top: 1px solid #f3f4f6; padding-top: 0.85rem; margin-bottom: 0.85rem; }
-    .price { font-size: 1.35rem; font-weight: 700; color: #111827; }
-    .usd-approx { font-size: 0.88rem; color: #6b7280; margin-left: 0.35rem; }
-    .shipping-selector { margin-bottom: 0.75rem; }
-    .shipping-selector label { display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 0.3rem; }
-    .shipping-selector select { width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 5px; font-size: 0.88rem; background: #f9fafb; }
-    .total-line { font-size: 0.85rem; font-weight: 600; color: #1f2937; margin-bottom: 0.75rem; }
-    .paypal-btn { display: block; text-align: center; text-decoration: none; background: #ffc439; color: #111; font-weight: 700; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; }
-    .paypal-btn:hover { background: #f2ba36; }
-    .custom-btn { display: block; text-align: center; text-decoration: none; background: #111827; color: #fff; font-weight: 700; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; border-bottom: 3px solid #ec4899; }
-    .custom-btn:hover { background: #1f2937; }
-    footer { margin-top: 2.5rem; padding: 1.5rem; background: #fff; border: 1px solid #e5e7eb; border-top: 4px solid #ec4899; border-radius: 8px; font-size: 0.86rem; color: #4b5563; }
-    footer h3 { font-size: 1rem; color: #111827; margin-bottom: 0.5rem; }
-    footer p { margin-bottom: 0.55rem; }
-    footer a { color: #7e22ce; font-weight: 600; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 16px 64px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .brand-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-yellow { background: var(--accent-yellow); }
+    .dot-purple { background: var(--accent-purple); }
+    .dot-pink { background: var(--accent-pink); }
+
+    .origin-tag {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #d1d5db 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* Compatibility Box */
+    .notice-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-yellow);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin: 24px 0 40px;
+    }
+
+    .notice-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--accent-yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .notice-box ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .notice-box li {
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .notice-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-yellow);
+      font-weight: bold;
+    }
+
+    .dispatch-bar {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .dispatch-bar strong {
+      color: var(--text);
+    }
+
+    /* Carburetor Size Guide */
+    .guide-section {
+      margin-bottom: 52px;
+    }
+
+    .guide-section > h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .guide-section > p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .stage-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .stage-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .stage-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Product Cards */
+    .products-section h2 {
+      font-size: 1.7rem;
+      margin-bottom: 24px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 540px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image-wrap {
+      background: #12141a;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-popular {
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--accent-yellow);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .badge-pa12 {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--badge-pa12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-alu {
+      background: rgba(96, 165, 250, 0.15);
+      color: var(--badge-alu);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+
+    .badge-origin {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .product-body h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .specs-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.93rem;
+    }
+
+    .specs-list > li {
+      padding-left: 16px;
+      position: relative;
+      color: #e2e8f0;
+    }
+
+    .specs-list > li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+    }
+
+    .boot-sublist {
+      list-style: none;
+      margin-top: 6px;
+      padding-left: 12px;
+      border-left: 2px solid var(--border);
+      display: grid;
+      gap: 4px;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .boot-sublist em {
+      color: var(--text);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .lead-time {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .lead-time strong {
+      color: var(--text);
+    }
+
+    /* Checkout Box */
+    .checkout-box {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .price-main {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .price-approx {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .shipping-selector {
+      margin-bottom: 14px;
+    }
+
+    .shipping-selector label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .shipping-selector select {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .total-line {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--accent-yellow);
+    }
+
+    .paypal-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-paypal {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #ffc439;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 13px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-paypal:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-quote {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 13px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-quote:hover {
+      border-color: var(--accent-purple);
+      background: #252a36;
+    }
+
+    /* Custom CAD Card */
+    .custom-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      margin-bottom: 52px;
+    }
+
+    @media (max-width: 820px) {
+      .custom-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .custom-card .product-image-wrap {
+      aspect-ratio: auto;
+      min-height: 240px;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .custom-card .product-image-wrap {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* Footer Disclaimer */
+    footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    footer h3 {
+      color: var(--text);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <span>Garage83</span>
+        <span class="brand-dots" aria-hidden="true">
+          <span class="dot-yellow"></span>
+          <span class="dot-purple"></span>
+          <span class="dot-pink"></span>
+        </span>
+      </div>
+      <div class="origin-tag">Designed in Sweden</div>
+    </header>
 
-  <header>
-    <div class="brand-bar">Garage83 <span class="brand-dot-y">●</span><span class="brand-dot-p">●</span><span class="brand-dot-pk">●</span> Designed in Sweden</div>
-    <h1>Super Single Power Bomb</h1>
-    <p class="subtitle">Single-carb intake manifold for the 5-valve Yamaha 660 engine (Raptor 660, SZR 660 &amp; MuZ Skorpion)</p>
-    <div class="fitment-notice">
-      <strong>Vehicle Compatibility &amp; Installation Notes — Please Read Before Ordering:</strong>
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Super Single Power Bomb</h1>
+      <p class="subtitle">
+        Single-carb intake manifold for the 5-valve Yamaha 660 engine (Raptor 660, SZR 660 &amp; MuZ Skorpion)
+      </p>
+    </section>
+
+    <!-- Compatibility & Installation Notes -->
+    <section class="notice-box" aria-label="Vehicle Compatibility and Installation Notes">
+      <h2>Vehicle Compatibility &amp; Installation Notes — Please Read Before Ordering</h2>
       <ul>
         <li><strong>Fits ONLY:</strong> Yamaha Raptor 660 (YFM660R), Yamaha SZR 660, and MuZ 660 Skorpion (Sport / Tour / Replica road models).</li>
         <li><strong>Does NOT fit:</strong> Off-road / Supermoto frame variants (MuZ Baghira, MuZ Mastiff, Yamaha XTZ 660 Tenere) due to frame/shock clearance.</li>
         <li><strong>Installation Note:</strong> Even on compatible models, converting from dual carbs to a single carburetor may require modifying or replacing the <strong>fuel tank and airbox / intake tract</strong> for clearance.</li>
         <li><strong>Shared Runner Geometry:</strong> For each carburetor group, the <strong>3D-Printed PA12</strong> and <strong>3D-Printed Aluminum</strong> versions feature identical internal runner geometry (only the outer shell and head-sealing method differ).</li>
-        <li><strong>What's Included:</strong> Cylinder head sealing hardware + <strong>2 free 90s-style Garage83 stickers</strong> (yellow, purple &amp; pink) in every package. <strong>Rubber carburetor mounting boots are NOT included</strong> (compatible part numbers listed on each item).</li>
+        <li><strong>What's Included:</strong> Cylinder head sealing hardware + <strong>2 free 90s-style Garage83 stickers</strong> (yellow, purple &amp; pink) in every package (plus a <strong>Mikuni TM40 spacer sleeve</strong> included with all FCR 39/41 &amp; TM40/42 manifolds). <strong>Rubber carburetor mounting boots are NOT included</strong> (compatible part numbers listed on each item).</li>
       </ul>
-      <strong>Dispatch &amp; Freight:</strong> PA12 ships in 2–3 business days when in stock (~3 weeks if printed to order); Aluminum is printed to order (allow 3–5+ weeks). Freight: €20 (~$22 USD) EU | €40 (~$44 USD) Worldwide (<a href="#shipping-info">see full shipping &amp; country list below</a>).
-    </div>
-  </header>
-
-  <section class="carb-guide">
-    <h2>Which Carburetor Size Should You Choose? (Raptor 660 &amp; Street/Track Guide)</h2>
-    <p class="carb-guide-intro">Ditching the stock dual carbs eliminates synchronization headaches and sharpens throttle response—but matching the carburetor bore to your engine build and riding style is key:</p>
-    <div class="carb-tiers">
-      <div class="tier-box">
-        <span class="tier-tag">Stage 1 · Stock &amp; Trail / Street</span>
-        <h3>39mm – 40mm (FCR 39, TM40, Dell'Orto 40)</h3>
-        <p><strong>Best all-around choice for stock to mildly piped engines.</strong> Ideal for Raptor 660 trail/woods riding or SZR/Skorpion street use where easy cold starts, crisp bottom-end snap, and strong low-to-midrange torque matter most.</p>
+      <div class="dispatch-bar">
+        <strong>Dispatch &amp; Freight:</strong> PA12 ships in 2–3 business days when in stock (~3 weeks if printed to order); Aluminum is printed to order (allow 3–5+ weeks). Freight: €20 (~$22 USD) EU | €40 (~$44 USD) Worldwide (see full shipping &amp; country list below).
       </div>
-      <div class="tier-box">
-        <span class="tier-tag">Stage 2 · Tuned Trail, Dunes &amp; Track</span>
-        <h3>41mm – 42mm (FCR 41, TM42, Dell'Orto 41, Malossi 41, Lectron)</h3>
-        <p><strong>Built for bolt-on &amp; internal upgrades.</strong> Ideal if your Raptor 660 or road bike runs a full exhaust, open intake/airbox mod, hotter cam, or higher-compression piston and wants stronger mid-to-top-end pull in the dunes or on track without losing trail manners.</p>
+    </section>
+
+    <!-- Carburetor Size Guide -->
+    <section class="guide-section">
+      <h2>Which Carburetor Size Should You Choose? (Raptor 660 &amp; Street/Track Guide)</h2>
+      <p>
+        Ditching the stock dual carbs eliminates synchronization headaches and sharpens throttle response—but matching the carburetor bore to your engine build and riding style is key:
+      </p>
+      <div class="stages-grid">
+        <div class="stage-card">
+          <span class="stage-label">Stage 1 · Stock &amp; Trail / Street</span>
+          <h3>39mm – 40mm (FCR 39, TM40, Dell'Orto 40)</h3>
+          <p>
+            <strong>Best all-around choice for stock to mildly piped engines.</strong> Ideal for Raptor 660 trail/woods riding or SZR/Skorpion street use where easy cold starts, crisp bottom-end snap, and strong low-to-midrange torque matter most.
+          </p>
+        </div>
+        <div class="stage-card">
+          <span class="stage-label">Stage 2 · Tuned Trail, Dunes &amp; Track</span>
+          <h3>41mm – 42mm (FCR 41, TM42, Dell'Orto 41, Malossi 41, Lectron)</h3>
+          <p>
+            <strong>Built for bolt-on &amp; internal upgrades.</strong> Ideal if your Raptor 660 or road bike runs a full exhaust, open intake/airbox mod, hotter cam, or higher-compression piston and wants stronger mid-to-top-end pull in the dunes or on track without losing trail manners.
+          </p>
+        </div>
+        <div class="stage-card">
+          <span class="stage-label">Stage 3 · Drag, Dunes &amp; Big-Bore Race Only</span>
+          <h3>45mm – 48mm (TM45/48 &amp; HSR45/48)</h3>
+          <p>
+            <strong>Not for stock engines.</strong> A 45–48mm bore lowers intake velocity on a stock 660, hurting bottom-end throttle response on tight trails. Choose this dedicated large-runner manifold only for big-bore kits, ported heads, aggressive cams, and high-RPM Raptor drag/hillshoot or Supermono race builds.
+          </p>
+        </div>
       </div>
-      <div class="tier-box tier-warn">
-        <span class="tier-tag">Stage 3 · Drag, Dunes &amp; Big-Bore Race Only</span>
-        <h3>45mm – 48mm (TM45/48 &amp; HSR45/48)</h3>
-        <p><strong>Not for stock engines.</strong> A 45–48mm bore lowers intake velocity on a stock 660, hurting bottom-end throttle response on tight trails. Choose this dedicated large-runner manifold only for big-bore kits, ported heads, aggressive cams, and high-RPM Raptor drag/hillshoot or Supermono race builds.</p>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <h2>Intake Manifolds</h2>
+      <div class="products-grid">
+
+        <!-- Product 1: FCR 39/41 & TM40/42 (PA12) -->
+        <article class="product-card" data-base-eur="99" data-base-usd="109">
+          <div class="product-image-wrap">
+            <img src="images/fcr-pa12.jpg" alt="Super Single Power Bomb FCR 39/41 and TM40/42 in 3D-Printed HP MJF PA12" />
+          </div>
+          <div class="product-body">
+            <div class="badges">
+              <span class="badge badge-popular">Most Popular</span>
+              <span class="badge badge-pa12">3D-Printed HP MJF PA12</span>
+              <span class="badge badge-origin">Made in Italy</span>
+            </div>
+            <h3>Super Single Power Bomb — FCR 39/41 &amp; TM40/42 (PA12)</h3>
+            <p class="product-desc">
+              Lightweight, thermally insulating 3D-printed intake manifold that reduces carburetor heat soak while delivering near-isotropic, injection-molded-grade strength for Keihin FCR, Mikuni TM, Dell'Orto, and 56mm spigot conversions.
+            </p>
+            <ul class="specs-list">
+              <li><strong>Carburetor fitment:</strong> Keihin FCR 39mm &amp; 41mm, Mikuni TM40 &amp; TM42, Dell'Orto 40 &amp; 41, Malossi 41, and other 56mm spigot carbs (such as Lectron)</li>
+              <li><strong>Head sealing &amp; hardware (included):</strong> Cylinder head O-ring seals, integrated metal crush sleeves (prevents polymer creep and preserves bolt torque), <strong>Mikuni TM40 spacer sleeve</strong>, plus 2 Garage83 stickers</li>
+              <li>
+                <strong>Required rubber boot (not included):</strong>
+                <ul class="boot-sublist">
+                  <li><em>For Keihin FCR 39/41:</em> Tourmax CHY-87 (or Yamaha WR450F intake rubber)</li>
+                  <li><em>For TM40/42, Dell'Orto &amp; 56mm spigot carbs:</em> KTM 584.36.044.000</li>
+                </ul>
+              </li>
+              <li><strong>Material &amp; Origin:</strong> Designed in Sweden · Near-isotropic 3D-printed HP MJF PA12 manufactured in Italy</li>
+            </ul>
+            <div class="lead-time">
+              <strong>Lead time:</strong> Ships in 2–3 business days if in stock; ~3 weeks if printed to order.
+            </div>
+            <div class="checkout-box">
+              <div class="price-row">
+                <span class="price-main">€99.00</span>
+                <span class="price-approx">(approx. $109 USD)</span>
+              </div>
+              <div class="shipping-selector">
+                <label for="ship-fcr-tm-pa12">Shipping Destination:</label>
+                <select id="ship-fcr-tm-pa12" class="ship-select">
+                  <option value="20" data-usd="22">Within EU (+ €20 / ~$22 USD freight)</option>
+                  <option value="40" data-usd="44">Outside EU (+ €40 / ~$44 USD freight)</option>
+                </select>
+              </div>
+              <div class="total-line">Total with shipping: €119.00 (~$131 USD)</div>
+              <!-- Paste your PayPal Payment Link or Hosted Button code below -->
+              <div class="paypal-slot">
+                <button type="button" class="btn-paypal">Buy with PayPal</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: FCR 39/41 & TM40/42 (Aluminum) -->
+        <article class="product-card" data-base-eur="219" data-base-usd="240">
+          <div class="product-image-wrap">
+            <img src="images/fcr-alu.jpg" alt="Super Single Power Bomb FCR 39/41 and TM40/42 in 3D-Printed Aluminum" />
+          </div>
+          <div class="product-body">
+            <div class="badges">
+              <span class="badge badge-alu">3D-Printed Aluminum</span>
+              <span class="badge badge-origin">Made in China</span>
+            </div>
+            <h3>Super Single Power Bomb — FCR 39/41 &amp; TM40/42 (Aluminum)</h3>
+            <p class="product-desc">
+              Rigid 3D-printed metal intake manifold sharing the exact internal runner geometry of the PA12 version, built for converting the Yamaha 660 to a single Keihin FCR, Mikuni TM, Dell'Orto, or 56mm spigot carburetor.
+            </p>
+            <ul class="specs-list">
+              <li><strong>Carburetor fitment:</strong> Keihin FCR 39mm &amp; 41mm, Mikuni TM40 &amp; TM42, Dell'Orto 40 &amp; 41, Malossi 41, and other 56mm spigot carbs (such as Lectron)</li>
+              <li><strong>Head sealing &amp; hardware (included):</strong> Precision cylinder head paper gasket, <strong>Mikuni TM40 spacer sleeve</strong>, &amp; 2 Garage83 stickers</li>
+              <li>
+                <strong>Required rubber boot (not included):</strong>
+                <ul class="boot-sublist">
+                  <li><em>For Keihin FCR 39/41:</em> Tourmax CHY-87 (or Yamaha WR450F intake rubber)</li>
+                  <li><em>For TM40/42, Dell'Orto &amp; 56mm spigot carbs:</em> KTM 584.36.044.000</li>
+                </ul>
+              </li>
+              <li><strong>Material &amp; Origin:</strong> Designed in Sweden · 3D-printed Aluminum manufactured in China</li>
+            </ul>
+            <div class="lead-time">
+              <strong>Lead time:</strong> Typically printed to order — allow 3–5+ weeks before dispatch.
+            </div>
+            <div class="checkout-box">
+              <div class="price-row">
+                <span class="price-main">€219.00</span>
+                <span class="price-approx">(approx. $240 USD)</span>
+              </div>
+              <div class="shipping-selector">
+                <label for="ship-fcr-tm-alu">Shipping Destination:</label>
+                <select id="ship-fcr-tm-alu" class="ship-select">
+                  <option value="20" data-usd="22">Within EU (+ €20 / ~$22 USD freight)</option>
+                  <option value="40" data-usd="44">Outside EU (+ €40 / ~$44 USD freight)</option>
+                </select>
+              </div>
+              <div class="total-line">Total with shipping: €239.00 (~$262 USD)</div>
+              <!-- Paste your PayPal Payment Link or Hosted Button code below -->
+              <div class="paypal-slot">
+                <button type="button" class="btn-paypal">Buy with PayPal</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3: TM45/48 & HSR45/48 (PA12) -->
+        <article class="product-card" data-base-eur="99" data-base-usd="109">
+          <div class="product-image-wrap">
+            <img src="images/tm45-pa12.jpg" alt="Super Single Power Bomb TM45/48 HSR45/48 in 3D-Printed HP MJF PA12" />
+          </div>
+          <div class="product-body">
+            <div class="badges">
+              <span class="badge badge-popular">Most Popular</span>
+              <span class="badge badge-pa12">3D-Printed HP MJF PA12</span>
+              <span class="badge badge-origin">Made in Italy</span>
+            </div>
+            <h3>Super Single Power Bomb — TM45/48 &amp; HSR45/48 (PA12)</h3>
+            <p class="product-desc">
+              Dedicated large-entry high-flow 3D-printed manifold combining low weight, heat-soak insulation, and near-isotropic, injection-molded-grade strength for tuned 45mm–48mm Mikuni builds.
+            </p>
+            <ul class="specs-list">
+              <li><strong>Carburetor fitment:</strong> Mikuni TM45 / TM48 &amp; Mikuni HSR45 / HSR48</li>
+              <li><strong>Head sealing &amp; hardware (included):</strong> Cylinder head O-ring seals, integrated metal crush sleeves (prevents polymer creep and preserves bolt torque), plus 2 Garage83 stickers</li>
+              <li><strong>Required rubber boot (not included):</strong> Mikuni HS42/018-45 (for HSR45/TM45) or HS42/062-48K (for HSR48/TM48)</li>
+              <li><strong>Material &amp; Origin:</strong> Designed in Sweden · Near-isotropic 3D-printed HP MJF PA12 manufactured in Italy</li>
+            </ul>
+            <div class="lead-time">
+              <strong>Lead time:</strong> Ships in 2–3 business days if in stock; ~3 weeks if printed to order.
+            </div>
+            <div class="checkout-box">
+              <div class="price-row">
+                <span class="price-main">€99.00</span>
+                <span class="price-approx">(approx. $109 USD)</span>
+              </div>
+              <div class="shipping-selector">
+                <label for="ship-tm45-pa12">Shipping Destination:</label>
+                <select id="ship-tm45-pa12" class="ship-select">
+                  <option value="20" data-usd="22">Within EU (+ €20 / ~$22 USD freight)</option>
+                  <option value="40" data-usd="44">Outside EU (+ €40 / ~$44 USD freight)</option>
+                </select>
+              </div>
+              <div class="total-line">Total with shipping: €119.00 (~$131 USD)</div>
+              <!-- Paste your PayPal Payment Link or Hosted Button code below -->
+              <div class="paypal-slot">
+                <button type="button" class="btn-paypal">Buy with PayPal</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4: TM45/48 & HSR45/48 (Aluminum) -->
+        <article class="product-card" data-base-eur="219" data-base-usd="240">
+          <div class="product-image-wrap">
+            <img src="images/tm45-alu.jpg" alt="Super Single Power Bomb TM45/48 HSR45/48 in 3D-Printed Aluminum" />
+          </div>
+          <div class="product-body">
+            <div class="badges">
+              <span class="badge badge-alu">3D-Printed Aluminum</span>
+              <span class="badge badge-origin">Made in China</span>
+            </div>
+            <h3>Super Single Power Bomb — TM45/48 &amp; HSR45/48 (Aluminum)</h3>
+            <p class="product-desc">
+              Dedicated large-entry high-flow 3D-printed metal manifold sharing the exact internal runner geometry of the PA12 45/48mm version for performance 660 engines.
+            </p>
+            <ul class="specs-list">
+              <li><strong>Carburetor fitment:</strong> Mikuni TM45 / TM48 &amp; Mikuni HSR45 / HSR48</li>
+              <li><strong>Head sealing &amp; hardware (included):</strong> Precision cylinder head paper gasket &amp; 2 Garage83 stickers</li>
+              <li><strong>Required rubber boot (not included):</strong> Mikuni HS42/018-45 (for HSR45/TM45) or HS42/062-48K (for HSR48/TM48)</li>
+              <li><strong>Material &amp; Origin:</strong> Designed in Sweden · 3D-printed Aluminum manufactured in China</li>
+            </ul>
+            <div class="lead-time">
+              <strong>Lead time:</strong> Typically printed to order — allow 3–5+ weeks before dispatch.
+            </div>
+            <div class="checkout-box">
+              <div class="price-row">
+                <span class="price-main">€219.00</span>
+                <span class="price-approx">(approx. $240 USD)</span>
+              </div>
+              <div class="shipping-selector">
+                <label for="ship-tm45-alu">Shipping Destination:</label>
+                <select id="ship-tm45-alu" class="ship-select">
+                  <option value="20" data-usd="22">Within EU (+ €20 / ~$22 USD freight)</option>
+                  <option value="40" data-usd="44">Outside EU (+ €40 / ~$44 USD freight)</option>
+                </select>
+              </div>
+              <div class="total-line">Total with shipping: €239.00 (~$262 USD)</div>
+              <!-- Paste your PayPal Payment Link or Hosted Button code below -->
+              <div class="paypal-slot">
+                <button type="button" class="btn-paypal">Buy with PayPal</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
-    </div>
-  </section>
 
-  <main class="product-grid">
+      <!-- Custom CAD-Engineered Intake Manifold -->
+      <article class="custom-card">
+        <div class="product-image-wrap">
+          <img src="images/custom-cad.jpg" alt="Custom CAD-Engineered Intake Manifold by Garage83" />
+        </div>
+        <div class="product-body">
+          <div class="badges">
+            <span class="badge badge-origin">Bespoke Engineering</span>
+            <span class="badge badge-origin">CAD Designed in Sweden</span>
+          </div>
+          <h3>Custom CAD-Engineered Intake Manifold</h3>
+          <p class="product-desc">
+            Running a custom-ported cylinder head, non-standard carburetor, or unique frame clearance setup? I can CAD-model a manifold matched to your exact port dimensions and carburetor angle.
+          </p>
+          <ul class="specs-list">
+            <li><strong>Tailored to your build:</strong> Port-matched to your cylinder head measurements &amp; preferred carburetor spigot</li>
+            <li><strong>Production options:</strong> Available in 3D-printed HP MJF PA12 (Italy) or 3D-printed Aluminum (China)</li>
+            <li><strong>Included:</strong> Custom CAD design, head-sealing hardware &amp; 2 Garage83 stickers</li>
+          </ul>
+          <div class="lead-time">
+            <strong>Lead time:</strong> Quoted individually based on CAD complexity and material choice.
+          </div>
+          <div class="checkout-box">
+            <div class="price-row">
+              <span class="price-main">Price on Demand</span>
+            </div>
+            <a href="mailto:garage_eightythree@proton.me?subject=Custom%20CAD%20Intake%20Manifold%20Quote" class="btn-quote">
+              Request a Custom Quote
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
 
-    <!-- 1. FCR 39/41 - PA12 -->
-    <article class="product-card featured-pa12" data-base-eur="99" data-base-usd="109" data-link-eu="https://www.paypal.com/ncp/payment/YOUR_LINK_FCR_PA12_EU" data-link-world="https://www.paypal.com/ncp/payment/YOUR_LINK_FCR_PA12_WORLD">
-      <img src="images/fcr-pa12.jpg" alt="Super Single Power Bomb FCR 39/41 in 3D-Printed HP MJF PA12">
-      <div class="product-info">
-        <div class="badge-row">
-          <span class="badge badge-popular">Most Popular</span>
-          <span class="badge badge-pa12">3D-Printed HP MJF PA12</span>
-          <span class="badge badge-origin-it">Made in Italy</span>
-        </div>
-        <h2>Super Single Power Bomb — FCR 39 / 41 (PA12)</h2>
-        <p class="description">Lightweight, thermally insulating 3D-printed intake manifold that reduces carburetor heat soak while delivering near-isotropic, injection-molded-grade strength for Keihin FCR conversions.</p>
-        <ul class="specs">
-          <li><strong>Carburetor fitment:</strong> Keihin FCR 39mm &amp; FCR 41mm</li>
-          <li><strong>Head sealing &amp; hardware (included):</strong> Cylinder head O-ring seals, integrated metal crush sleeves (prevents polymer creep and preserves bolt torque), plus 2 Garage83 stickers</li>
-          <li><strong>Required rubber boot (not included):</strong> Tourmax CHY-87 (or Yamaha WR450F intake rubber)</li>
-          <li><strong>Material &amp; Origin:</strong> Designed in Sweden · Near-isotropic 3D-printed HP MJF PA12 manufactured in Italy</li>
-        </ul>
-        <div class="lead-time"><strong>Lead time:</strong> Ships in 2–3 business days if in stock; ~3 weeks if printed to order.</div>
-        <div class="price-box">
-          <span class="price">€99.00</span><span class="usd-approx">(approx. $109 USD)</span>
-        </div>
-        <div class="shipping-selector">
-          <label>Shipping Destination:</label>
-          <select onchange="updateShipping(this)">
-            <option value="eu">Within EU (+ €20 / ~$22 USD freight)</option>
-            <option value="world">Outside EU (+ €40 / ~$44 USD freight)</option>
-          </select>
-        </div>
-        <div class="total-line">Total with shipping: €119.00 (~$131 USD)</div>
-        <a href="https://www.paypal.com/ncp/payment/YOUR_LINK_FCR_PA12_EU" target="_blank" rel="noopener noreferrer" class="paypal-btn">Buy with PayPal</a>
+    <!-- Footer -->
+    <footer>
+      <div>
+        <h3>Garage83 — Contact, Lead Times &amp; Shipping Disclaimer</h3>
       </div>
-    </article>
-
-    <!-- 2. FCR 39/41 - ALUMINUM -->
-    <article class="product-card" data-base-eur="219" data-base-usd="240" data-link-eu="https://www.paypal.com/ncp/payment/YOUR_LINK_FCR_ALU_EU" data-link-world="https://www.paypal.com/ncp/payment/YOUR_LINK_FCR_ALU_WORLD">
-      <img src="images/fcr-alu.jpg" alt="Super Single Power Bomb FCR 39/41 in 3D-Printed Aluminum">
-      <div class="product-info">
-        <div class="badge-row">
-          <span class="badge badge-alu">3D-Printed Aluminum</span>
-          <span class="badge badge-origin-cn">Made in China</span>
-        </div>
-        <h2>Super Single Power Bomb — FCR 39 / 41 (Aluminum)</h2>
-        <p class="description">Rigid 3D-printed metal intake manifold sharing the exact internal runner geometry of the PA12 version for converting the Yamaha 660 to a single Keihin FCR carburetor.</p>
-        <ul class="specs">
-          <li><strong>Carburetor fitment:</strong> Keihin FCR 39mm &amp; FCR 41mm</li>
-          <li><strong>Head sealing &amp; hardware (included):</strong> Precision cylinder head paper gasket &amp; 2 Garage83 stickers</li>
-          <li><strong>Required rubber boot (not included):</strong> Tourmax CHY-87 (or Yamaha WR450F intake rubber)</li>
-          <li><strong>Material &amp; Origin:</strong> Designed in Sweden · 3D-printed Aluminum manufactured in China</li>
-        </ul>
-        <div class="lead-time"><strong>Lead time:</strong> Typically printed to order — allow 3–5+ weeks before dispatch.</div>
-        <div class="price-box">
-          <span class="price">€219.00</span><span class="usd-approx">(approx. $240 USD)</span>
-        </div>
-        <div class="shipping-selector">
-          <label>Shipping Destination:</label>
-          <select onchange="updateShipping(this)">
-            <option value="eu">Within EU (+ €20 / ~$22 USD freight)</option>
-            <option value="world">Outside EU (+ €40 / ~$44 USD freight)</option>
-          </select>
-        </div>
-        <div class="total-line">Total with shipping: €239.00 (~$262 USD)</div>
-        <a href="https://www.paypal.com/ncp/payment/YOUR_LINK_FCR_ALU_EU" target="_blank" rel="noopener noreferrer" class="paypal-btn">Buy with PayPal</a>
-      </div>
-    </article>
-
-    <!-- 3. TM40/42 & DELLORTO - PA12 -->
-    <article class="product-card featured-pa12" data-base-eur="99" data-base-usd="109" data-link-eu="https://www.paypal.com/ncp/payment/YOUR_LINK_TM40_PA12_EU" data-link-world="https://www.paypal.com/ncp/payment/YOUR_LINK_TM40_PA12_WORLD">
-      <img src="images/tm40-pa12.jpg" alt="Super Single Power Bomb TM40/42 Dellorto Lectron in 3D-Printed HP MJF PA12">
-      <div class="product-info">
-        <div class="badge-row">
-          <span class="badge badge-popular">Most Popular</span>
-          <span class="badge badge-pa12">3D-Printed HP MJF PA12</span>
-          <span class="badge badge-origin-it">Made in Italy</span>
-        </div>
-        <h2>Super Single Power Bomb — TM40/42 &amp; Dell'Orto 40/41 (PA12)</h2>
-        <p class="description">Thermally insulating 3D-printed HP MJF manifold with near-isotropic, injection-molded-grade strength, sized for mid-bore Mikuni, Dell'Orto, Malossi, and 56mm spigot carburetors.</p>
-        <ul class="specs">
-          <li><strong>Carburetor fitment:</strong> Mikuni TM40 / TM42, Dell'Orto 40 / 41, Malossi 41, and other 56mm spigot carbs (such as Lectron)</li>
-          <li><strong>Head sealing &amp; hardware (included):</strong> Cylinder head O-ring seals, integrated metal crush sleeves (prevents polymer creep and preserves bolt torque), plus 2 Garage83 stickers</li>
-          <li><strong>Required rubber boot (not included):</strong> KTM 584.36.044.000</li>
-          <li><strong>Material &amp; Origin:</strong> Designed in Sweden · Near-isotropic 3D-printed HP MJF PA12 manufactured in Italy</li>
-        </ul>
-        <div class="lead-time"><strong>Lead time:</strong> Ships in 2–3 business days if in stock; ~3 weeks if printed to order.</div>
-        <div class="price-box">
-          <span class="price">€99.00</span><span class="usd-approx">(approx. $109 USD)</span>
-        </div>
-        <div class="shipping-selector">
-          <label>Shipping Destination:</label>
-          <select onchange="updateShipping(this)">
-            <option value="eu">Within EU (+ €20 / ~$22 USD freight)</option>
-            <option value="world">Outside EU (+ €40 / ~$44 USD freight)</option>
-          </select>
-        </div>
-        <div class="total-line">Total with shipping: €119.00 (~$131 USD)</div>
-        <a href="https://www.paypal.com/ncp/payment/YOUR_LINK_TM40_PA12_EU" target="_blank" rel="noopener noreferrer" class="paypal-btn">Buy with PayPal</a>
-      </div>
-    </article>
-
-    <!-- 4. TM40/42 & DELLORTO - ALUMINUM -->
-    <article class="product-card" data-base-eur="219" data-base-usd="240" data-link-eu="https://www.paypal.com/ncp/payment/YOUR_LINK_TM40_ALU_EU" data-link-world="https://www.paypal.com/ncp/payment/YOUR_LINK_TM40_ALU_WORLD">
-      <img src="images/tm40-alu.jpg" alt="Super Single Power Bomb TM40/42 Dellorto Lectron in 3D-Printed Aluminum">
-      <div class="product-info">
-        <div class="badge-row">
-          <span class="badge badge-alu">3D-Printed Aluminum</span>
-          <span class="badge badge-origin-cn">Made in China</span>
-        </div>
-        <h2>Super Single Power Bomb — TM40/42 &amp; Dell'Orto 40/41 (Aluminum)</h2>
-        <p class="description">Heavy-duty 3D-printed metal manifold sharing the exact internal runner geometry of the PA12 version, built for mid-bore Mikuni, Dell'Orto, Malossi, and 56mm spigot carburetors.</p>
-        <ul class="specs">
-          <li><strong>Carburetor fitment:</strong> Mikuni TM40 / TM42, Dell'Orto 40 / 41, Malossi 41, and other 56mm spigot carbs (such as Lectron)</li>
-          <li><strong>Head sealing &amp; hardware (included):</strong> Precision cylinder head paper gasket &amp; 2 Garage83 stickers</li>
-          <li><strong>Required rubber boot (not included):</strong> KTM 584.36.044.000</li>
-          <li><strong>Material &amp; Origin:</strong> Designed in Sweden · 3D-printed Aluminum manufactured in China</li>
-        </ul>
-        <div class="lead-time"><strong>Lead time:</strong> Typically printed to order — allow 3–5+ weeks before dispatch.</div>
-        <div class="price-box">
-          <span class="price">€219.00</span><span class="usd-approx">(approx. $240 USD)</span>
-        </div>
-        <div class="shipping-selector">
-          <label>Shipping Destination:</label>
-          <select onchange="updateShipping(this)">
-            <option value="eu">Within EU (+ €20 / ~$22 USD freight)</option>
-            <option value="world">Outside EU (+ €40 / ~$44 USD freight)</option>
-          </select>
-        </div>
-        <div class="total-line">Total with shipping: €239.00 (~$262 USD)</div>
-        <a href="https://www.paypal.com/ncp/payment/YOUR_LINK_TM40_ALU_EU" target="_blank" rel="noopener noreferrer" class="paypal-btn">Buy with PayPal</a>
-      </div>
-    </article>
-
-    <!-- 5. TM45/48 & HSR45/48 - PA12 -->
-    <article class="product-card featured-pa12" data-base-eur="99" data-base-usd="109" data-link-eu="https://www.paypal.com/ncp/payment/YOUR_LINK_TM45_PA12_EU" data-link-world="https://www.paypal.com/ncp/payment/YOUR_LINK_TM45_PA12_WORLD">
-      <img src="images/tm45-pa12.jpg" alt="Super Single Power Bomb TM45/48 HSR45/48 in 3D-Printed HP MJF PA12">
-      <div class="product-info">
-        <div class="badge-row">
-          <span class="badge badge-popular">Most Popular</span>
-          <span class="badge badge-pa12">3D-Printed HP MJF PA12</span>
-          <span class="badge badge-origin-it">Made in Italy</span>
-        </div>
-        <h2>Super Single Power Bomb — TM45/48 &amp; HSR45/48 (PA12)</h2>
-        <p class="description">Dedicated large-entry high-flow 3D-printed manifold combining low weight, heat-soak insulation, and near-isotropic, injection-molded-grade strength for tuned 45mm–48mm Mikuni builds.</p>
-        <ul class="specs">
-          <li><strong>Carburetor fitment:</strong> Mikuni TM45 / TM48 &amp; Mikuni HSR45 / HSR48</li>
-          <li><strong>Head sealing &amp; hardware (included):</strong> Cylinder head O-ring seals, integrated metal crush sleeves (prevents polymer creep and preserves bolt torque), plus 2 Garage83 stickers</li>
-          <li><strong>Required rubber boot (not included):</strong> Mikuni HS42/018-45 (for HSR45/TM45) or HS42/062-48K (for HSR48/TM48)</li>
-          <li><strong>Material &amp; Origin:</strong> Designed in Sweden · Near-isotropic 3D-printed HP MJF PA12 manufactured in Italy</li>
-        </ul>
-        <div class="lead-time"><strong>Lead time:</strong> Ships in 2–3 business days if in stock; ~3 weeks if printed to order.</div>
-        <div class="price-box">
-          <span class="price">€99.00</span><span class="usd-approx">(approx. $109 USD)</span>
-        </div>
-        <div class="shipping-selector">
-          <label>Shipping Destination:</label>
-          <select onchange="updateShipping(this)">
-            <option value="eu">Within EU (+ €20 / ~$22 USD freight)</option>
-            <option value="world">Outside EU (+ €40 / ~$44 USD freight)</option>
-          </select>
-        </div>
-        <div class="total-line">Total with shipping: €119.00 (~$131 USD)</div>
-        <a href="https://www.paypal.com/ncp/payment/YOUR_LINK_TM45_PA12_EU" target="_blank" rel="noopener noreferrer" class="paypal-btn">Buy with PayPal</a>
-      </div>
-    </article>
-
-    <!-- 6. TM45/48 & HSR45/48 - ALUMINUM -->
-    <article class="product-card" data-base-eur="219" data-base-usd="240" data-link-eu="https://www.paypal.com/ncp/payment/YOUR_LINK_TM45_ALU_EU" data-link-world="https://www.paypal.com/ncp/payment/YOUR_LINK_TM45_ALU_WORLD">
-      <img src="images/tm45-alu.jpg" alt="Super Single Power Bomb TM45/48 HSR45/48 in 3D-Printed Aluminum">
-      <div class="product-info">
-        <div class="badge-row">
-          <span class="badge badge-alu">3D-Printed Aluminum</span>
-          <span class="badge badge-origin-cn">Made in China</span>
-        </div>
-        <h2>Super Single Power Bomb — TM45/48 &amp; HSR45/48 (Aluminum)</h2>
-        <p class="description">Dedicated large-entry high-flow 3D-printed metal manifold sharing the exact internal runner geometry of the PA12 45/48mm version for performance 660 engines.</p>
-        <ul class="specs">
-          <li><strong>Carburetor fitment:</strong> Mikuni TM45 / TM48 &amp; Mikuni HSR45 / HSR48</li>
-          <li><strong>Head sealing &amp; hardware (included):</strong> Precision cylinder head paper gasket &amp; 2 Garage83 stickers</li>
-          <li><strong>Required rubber boot (not included):</strong> Mikuni HS42/018-45 (for HSR45/TM45) or HS42/062-48K (for HSR48/TM48)</li>
-          <li><strong>Material &amp; Origin:</strong> Designed in Sweden · 3D-printed Aluminum manufactured in China</li>
-        </ul>
-        <div class="lead-time"><strong>Lead time:</strong> Typically printed to order — allow 3–5+ weeks before dispatch.</div>
-        <div class="price-box">
-          <span class="price">€219.00</span><span class="usd-approx">(approx. $240 USD)</span>
-        </div>
-        <div class="shipping-selector">
-          <label>Shipping Destination:</label>
-          <select onchange="updateShipping(this)">
-            <option value="eu">Within EU (+ €20 / ~$22 USD freight)</option>
-            <option value="world">Outside EU (+ €40 / ~$44 USD freight)</option>
-          </select>
-        </div>
-        <div class="total-line">Total with shipping: €239.00 (~$262 USD)</div>
-        <a href="https://www.paypal.com/ncp/payment/YOUR_LINK_TM45_ALU_EU" target="_blank" rel="noopener noreferrer" class="paypal-btn">Buy with PayPal</a>
-      </div>
-    </article>
-
-    <!-- 7. BESPOKE / CUSTOM CAD MANIFOLD -->
-    <article class="product-card custom-cad">
-      <img src="images/custom-cad.jpg" alt="Custom CAD-Engineered Intake Manifold by Garage83">
-      <div class="product-info">
-        <div class="badge-row">
-          <span class="badge badge-custom">Bespoke Engineering</span>
-          <span class="badge badge-origin-se">CAD Designed in Sweden</span>
-        </div>
-        <h2>Custom CAD-Engineered Intake Manifold</h2>
-        <p class="description">Running a custom-ported cylinder head, non-standard carburetor, or unique frame clearance setup? I can CAD-model a manifold matched to your exact port dimensions and carburetor angle.</p>
-        <ul class="specs">
-          <li><strong>Tailored to your build:</strong> Port-matched to your cylinder head measurements &amp; preferred carburetor spigot</li>
-          <li><strong>Production options:</strong> Available in 3D-printed HP MJF PA12 (Italy) or 3D-printed Aluminum (China)</li>
-          <li><strong>Included:</strong> Custom CAD design, head-sealing hardware &amp; 2 Garage83 stickers</li>
-        </ul>
-        <div class="lead-time"><strong>Lead time:</strong> Quoted individually based on CAD complexity and material choice.</div>
-        <div class="price-box">
-          <span class="price">Price on Demand</span>
-        </div>
-        <a href="mailto:garage_eightythree@proton.me?subject=Custom%20CAD%20Intake%20Manifold%20Inquiry" class="custom-btn">Request a Custom Quote</a>
-      </div>
-    </article>
-
-  </main>
-
-  <footer id="shipping-info">
-    <h3>Garage83 — Contact, Lead Times &amp; Shipping Disclaimer</h3>
-    <p><strong>Questions &amp; Tight Deadlines:</strong> Designed in Sweden by <strong>Garage83</strong>. Need help choosing a manifold, want to check current PA12 shelf stock before ordering, or live outside our standard shipping list? Email <a href="mailto:garage_eightythree@proton.me">garage_eightythree@proton.me</a>.</p>
-    <p><strong>Production &amp; Dispatch Lead Times:</strong> When PA12 manifolds are in stock in Sweden, orders ship within <strong>2–3 business days</strong>. If a PA12 variant is temporarily out of stock and printed to order, please allow approximately <strong>3 weeks</strong> before dispatch. Aluminum manifolds are printed to order and typically require <strong>3–5+ weeks</strong> before dispatch.</p>
-    <p><strong>Where We Ship:</strong> All parts are brand new and shipped with tracking from Sweden. We ship to all <strong>EU Member States (€20 freight)</strong> as well as reliable international destinations including the <strong>UK, Norway, Switzerland, USA, Canada, Australia, New Zealand, and Japan (€40 freight)</strong>.</p>
-    <p><strong>Excluded Destinations:</strong> In compliance with EU export regulations and international carrier restrictions, we <strong>do not ship</strong> to Russia, Belarus, Iran, North Korea, Syria, occupied territories in Ukraine, or active conflict zones with suspended postal service (such as Yemen, Sudan, South Sudan, Somalia, Libya, Afghanistan, and Haiti). Orders placed from unsupported regions or with incorrect shipping tiers will be canceled and refunded minus non-refundable payment processing fees.</p>
-    <p><strong>Customs &amp; Currency Notice:</strong> All transactions are billed in <strong>Euros (€)</strong>; USD amounts shown are approximate guides (~1 EUR = 1.10 USD) and PayPal converts at its live rate. Buyers outside the EU are responsible for any local import duties, customs clearance fees, or VAT assessed upon arrival.</p>
-  </footer>
+      <p>
+        <strong>Questions &amp; Tight Deadlines:</strong> Designed in Sweden by <strong>Garage83</strong>. Need help choosing a manifold, want to check current PA12 shelf stock before ordering, or live outside our standard shipping list? Email <a href="mailto:garage_eightythree@proton.me">garage_eightythree@proton.me</a>.
+      </p>
+      <p>
+        <strong>Production &amp; Dispatch Lead Times:</strong> When PA12 manifolds are in stock in Sweden, orders ship within <strong>2–3 business days</strong>. If a PA12 variant is temporarily out of stock and printed to order, please allow approximately <strong>3 weeks</strong> before dispatch. Aluminum manifolds are printed to order and typically require <strong>3–5+ weeks</strong> before dispatch.
+      </p>
+      <p>
+        <strong>Where We Ship:</strong> All parts are brand new and shipped with tracking from Sweden. We ship to all <strong>EU Member States (€20 freight)</strong> as well as reliable international destinations including the <strong>UK, Norway, Switzerland, USA, Canada, Australia, New Zealand, and Japan (€40 freight)</strong>.
+      </p>
+      <p>
+        <strong>Excluded Destinations:</strong> In compliance with EU export regulations and international carrier restrictions, we <strong>do not ship</strong> to Russia, Belarus, Iran, North Korea, Syria, occupied territories in Ukraine, or active conflict zones with suspended postal service (such as Yemen, Sudan, South Sudan, Somalia, Libya, Afghanistan, and Haiti). Orders placed from unsupported regions or with incorrect shipping tiers will be canceled and refunded minus non-refundable payment processing fees.
+      </p>
+      <p>
+        <strong>Customs &amp; Currency Notice:</strong> All transactions are billed in <strong>Euros (€)</strong>; USD amounts shown are approximate guides (~1 EUR = 1.10 USD) and PayPal converts at its live rate. Buyers outside the EU are responsible for any local import duties, customs clearance fees, or VAT assessed upon arrival.
+      </p>
+    </footer>
+  </div>
 
   <script>
-    function updateShipping(selectElement) {
-      const card = selectElement.closest('.product-card');
-      const baseEur = parseInt(card.getAttribute('data-base-eur'), 10);
-      const baseUsd = parseInt(card.getAttribute('data-base-usd'), 10);
+    document.querySelectorAll('.product-card').forEach(function (card) {
+      const select = card.querySelector('.ship-select');
       const totalLine = card.querySelector('.total-line');
-      const paypalBtn = card.querySelector('.paypal-btn');
+      if (!select || !totalLine) return;
 
-      if (selectElement.value === 'eu') {
-        totalLine.textContent = `Total with shipping: €${baseEur + 20}.00 (~$${baseUsd + 22} USD)`;
-        paypalBtn.href = card.getAttribute('data-link-eu');
-      } else {
-        totalLine.textContent = `Total with shipping: €${baseEur + 40}.00 (~$${baseUsd + 44} USD)`;
-        paypalBtn.href = card.getAttribute('data-link-world');
-      }
-    }
+      const baseEur = parseFloat(card.dataset.baseEur);
+      const baseUsd = parseFloat(card.dataset.baseUsd);
+
+      select.addEventListener('change', function () {
+        const selectedOption = select.options[select.selectedIndex];
+        const shipEur = parseFloat(selectedOption.value);
+        const shipUsd = parseFloat(selectedOption.dataset.usd);
+        const totalEur = (baseEur + shipEur).toFixed(2);
+        const totalUsd = Math.round(baseUsd + shipUsd);
+        totalLine.textContent = 'Total with shipping: €' + totalEur + ' (~$' + totalUsd + ' USD)';
+      });
+    });
   </script>
-
 </body>
 </html>
